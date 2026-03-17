@@ -1,0 +1,32 @@
+{
+  "id": "cs-hello-world",
+  "name": "Hello World — Your First Program",
+  "domain": "cs",
+  "difficulty": 1,
+  "estimated_minutes": 20,
+  "description": "Write, compile, and run your first C program. Learn how source code becomes a running program.",
+  "environment": {
+    "base_image": "ubuntu:22.04",
+    "resources": {
+      "cpu": "0.5",
+      "memory": "256m",
+      "disk": "1g",
+      "network": "none",
+      "timeout_minutes": 60
+    },
+    "packages": ["gcc", "make", "vim", "nano"],
+    "allowed_ports": []
+  },
+  "seed_files": {
+    "/home/learner/README.md": "./seed/README.md",
+    "/home/learner/hello.c.starter": "./seed/hello.c.starter"
+  },
+  "objectives": [
+    { "id": "obj-1", "description": "Create a valid C source file", "xp": 20, "hint": "Rename hello.c.starter to hello.c and fill in the missing parts" },
+    { "id": "obj-2", "description": "Compile with gcc successfully", "xp": 30, "hint": "Run: gcc hello.c -o hello" },
+    { "id": "obj-3", "description": "Run the program and see output", "xp": 30, "hint": "Run: ./hello — you should see your message printed" },
+    { "id": "obj-4", "description": "Modify the program to print your name", "xp": 20, "hint": "Change the string inside printf() to include your name" }
+  ],
+  "total_xp": 100,
+  "prerequisite_skills": []
+}

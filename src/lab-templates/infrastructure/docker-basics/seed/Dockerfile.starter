@@ -1,0 +1,23 @@
+# Dockerfile.starter
+# Rename this file to 'Dockerfile' and fill in the TODOs.
+#
+# A Dockerfile is a recipe for building a Docker image.
+# Each instruction adds a layer to the image.
+
+# TODO: Choose a base image.
+# We want to serve a static website with nginx.
+# Use nginx:alpine as the base (it's lightweight and has nginx pre-installed).
+FROM # TODO: put the base image name here
+
+# TODO: Copy index.html into the location nginx serves files from.
+# nginx:alpine serves files from /usr/share/nginx/html/
+# Use the COPY instruction: COPY <source> <destination>
+COPY # TODO: source file and destination path
+
+# TODO: Tell Docker which port this container listens on.
+# nginx listens on port 80 by default.
+# Use the EXPOSE instruction: EXPOSE <port>
+EXPOSE # TODO: port number
+
+# The CMD instruction is already done for you — it starts nginx in the foreground.
+CMD ["nginx", "-g", "daemon off;"]

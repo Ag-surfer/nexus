@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""
+analysis.py.starter — Jupyter Data Analysis Lab
+
+Fill in the TODOs below to complete each objective.
+You can run this as a plain script: python3 analysis.py
+Or use it as reference while working in a Jupyter notebook.
+"""
+
+# ── Objective 1: Imports ────────────────────────────────────────────────────
+# TODO: Import pandas as pd
+# TODO: Import matplotlib.pyplot as plt
+
+# ── Objective 3: Load the dataset ───────────────────────────────────────────
+# TODO: Load dataset.csv into a DataFrame called df
+#       Hint: pd.read_csv('dataset.csv')
+df = None  # replace this line
+
+# TODO: Explore the data — print the first few rows
+#       Hint: print(df.head())
+
+# TODO: Print summary statistics
+#       Hint: print(df.describe())
+
+# TODO: Print info about column types and null values
+#       Hint: print(df.info())
+
+# ── Objective 4: Create a visualization ────────────────────────────────────
+# TODO: Create a histogram of the 'score' column
+#       Hint: df['score'].hist()
+
+# TODO: Add a title and axis labels
+#       Hint: plt.title('Score Distribution')
+#             plt.xlabel('Score')
+#             plt.ylabel('Number of Students')
+
+# TODO: Save the figure as output.png
+#       Hint: plt.savefig('output.png')
+#       Remember: plt.close() after saving to release memory
+
+# ── Objective 5: Export results ─────────────────────────────────────────────
+# TODO: Generate summary statistics for all numeric columns
+#       Hint: summary = df.describe()
+
+# TODO: Save the summary to results.csv
+#       Hint: summary.to_csv('results.csv')
+
+print("Analysis complete.")
+print("Check for output.png and results.csv in your directory.")

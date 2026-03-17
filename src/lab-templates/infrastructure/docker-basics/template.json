@@ -1,0 +1,33 @@
+{
+  "id": "infra-docker-basics",
+  "name": "Docker Containerization",
+  "domain": "infrastructure",
+  "difficulty": 2,
+  "estimated_minutes": 30,
+  "description": "Learn Docker fundamentals: pull images, run containers, and build your own image with a Dockerfile.",
+  "environment": {
+    "base_image": "ubuntu:22.04",
+    "resources": {
+      "cpu": "1.0",
+      "memory": "1g",
+      "disk": "4g",
+      "network": "bridge",
+      "timeout_minutes": 120
+    },
+    "packages": ["docker.io", "curl"],
+    "allowed_ports": [8080]
+  },
+  "seed_files": {
+    "/home/learner/README.md": "./seed/README.md",
+    "/home/learner/Dockerfile.starter": "./seed/Dockerfile.starter",
+    "/home/learner/index.html": "./seed/index.html"
+  },
+  "objectives": [
+    { "id": "obj-1", "description": "Pull the nginx:alpine image from Docker Hub", "xp": 30, "hint": "Try: docker pull nginx:alpine" },
+    { "id": "obj-2", "description": "Run a container from the nginx:alpine image", "xp": 35, "hint": "Use docker run with -d (detached) and -p 8080:80 to map the port" },
+    { "id": "obj-3", "description": "Build a custom image from the Dockerfile", "xp": 45, "hint": "Rename Dockerfile.starter to Dockerfile, fill in the TODOs, then run docker build -t mysite ." },
+    { "id": "obj-4", "description": "Run your custom image and verify it serves content", "xp": 40, "hint": "docker run -d -p 8080:80 mysite, then curl http://localhost:8080" }
+  ],
+  "total_xp": 150,
+  "prerequisite_skills": ["linux-basics", "infra-nginx-basics"]
+}

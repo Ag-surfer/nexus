@@ -1,0 +1,13 @@
+Project Notes
+=============
+
+This project started on Day 1.
+
+TODO:
+- Add more functions to utils.py
+- Write tests
+- Document the API
+
+Ideas for the feature branch:
+- Add a divide() function to utils.py
+- Handle division by zero gracefully

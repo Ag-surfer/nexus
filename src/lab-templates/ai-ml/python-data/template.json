@@ -1,0 +1,33 @@
+{
+  "id": "aiml-python-data",
+  "name": "Python Data Basics",
+  "domain": "ai-ml",
+  "difficulty": 1,
+  "estimated_minutes": 25,
+  "description": "Load, explore, and transform data with Python — the essential first step in any ML pipeline.",
+  "environment": {
+    "base_image": "python:3.11-slim",
+    "resources": {
+      "cpu": "1.0",
+      "memory": "512m",
+      "disk": "1g",
+      "network": "none",
+      "timeout_minutes": 60
+    },
+    "packages": [],
+    "allowed_ports": []
+  },
+  "seed_files": {
+    "/home/learner/README.md": "./seed/README.md",
+    "/home/learner/data.csv": "./seed/data.csv",
+    "/home/learner/explore.py.starter": "./seed/explore.py.starter"
+  },
+  "objectives": [
+    { "id": "obj-1", "description": "Read the CSV file with Python", "xp": 25, "hint": "Use Python's built-in csv module or just open() and read()" },
+    { "id": "obj-2", "description": "Count the number of rows in the dataset", "xp": 25, "hint": "Read all lines and subtract 1 for the header" },
+    { "id": "obj-3", "description": "Calculate the average of the score column", "xp": 30, "hint": "Parse each row, extract the score column, sum and divide" },
+    { "id": "obj-4", "description": "Write results to output.txt", "xp": 20, "hint": "Use open('output.txt', 'w') and write your findings" }
+  ],
+  "total_xp": 100,
+  "prerequisite_skills": ["python-basics"]
+}

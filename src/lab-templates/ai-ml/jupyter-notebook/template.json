@@ -1,0 +1,34 @@
+{
+  "id": "aiml-jupyter-notebook",
+  "name": "Jupyter Data Analysis",
+  "domain": "ai-ml",
+  "difficulty": 2,
+  "estimated_minutes": 35,
+  "description": "Set up a Jupyter environment, load a real dataset with pandas, create visualizations with matplotlib, and export your findings.",
+  "environment": {
+    "base_image": "python:3.11-slim",
+    "resources": {
+      "cpu": "1.0",
+      "memory": "1g",
+      "disk": "2g",
+      "network": "bridge",
+      "timeout_minutes": 120
+    },
+    "packages": [],
+    "allowed_ports": [8888]
+  },
+  "seed_files": {
+    "/home/learner/README.md": "./seed/README.md",
+    "/home/learner/dataset.csv": "./seed/dataset.csv",
+    "/home/learner/analysis.py.starter": "./seed/analysis.py.starter"
+  },
+  "objectives": [
+    { "id": "obj-1", "description": "Install Jupyter and data science dependencies", "xp": 25, "hint": "pip install jupyter pandas matplotlib numpy — the essentials for data work" },
+    { "id": "obj-2", "description": "Create a Jupyter notebook file", "xp": 30, "hint": "You can create one by running: jupyter nbconvert --to notebook --execute or start jupyter and save a .ipynb file" },
+    { "id": "obj-3", "description": "Load dataset.csv and explore it with pandas", "xp": 35, "hint": "import pandas as pd, then df = pd.read_csv('dataset.csv') — try df.head() and df.describe()" },
+    { "id": "obj-4", "description": "Create and save a chart as output.png", "xp": 35, "hint": "import matplotlib.pyplot as plt, make a plot, then plt.savefig('output.png')" },
+    { "id": "obj-5", "description": "Export your summary statistics to results.csv", "xp": 35, "hint": "df.describe() gives stats — save with .to_csv('results.csv')" }
+  ],
+  "total_xp": 160,
+  "prerequisite_skills": ["python-basics", "aiml-python-data"]
+}

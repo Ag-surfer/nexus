@@ -1,0 +1,822 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Garden Backgrounds — resolved at build time from CSS vars */
+  --color-garden-bg: var(--garden-bg);
+  --color-garden-bg-deep: var(--garden-bg-deep);
+  --color-garden-surface: var(--garden-surface);
+  --color-garden-surface-hover: var(--garden-surface-hover);
+  --color-garden-surface-raised: var(--garden-surface-raised);
+
+  /* Garden Borders */
+  --color-garden-border: var(--garden-border);
+  --color-garden-border-subtle: var(--garden-border-subtle);
+
+  /* Garden Gold */
+  --color-garden-gold: var(--garden-gold);
+  --color-garden-gold-dim: var(--garden-gold-dim);
+  --color-garden-gold-soft: var(--garden-gold-soft);
+  --color-garden-gold-glow: var(--garden-gold-glow);
+
+  /* Garden Green */
+  --color-garden-green: var(--garden-green);
+  --color-garden-green-dim: var(--garden-green-dim);
+  --color-garden-green-soft: var(--garden-green-soft);
+
+  /* Semantic Accents */
+  --color-garden-cyan: var(--garden-cyan);
+  --color-garden-rose: var(--garden-rose);
+  --color-garden-violet: var(--garden-violet);
+
+  /* Garden Text */
+  --color-garden-text: var(--garden-text);
+  --color-garden-text-muted: var(--garden-text-muted);
+  --color-garden-text-dim: var(--garden-text-dim);
+  --color-garden-text-faint: var(--garden-text-faint);
+
+  /* Streaks / Warning */
+  --color-garden-amber: #FBBF24;
+
+  /* Fonts */
+  --font-serif: var(--font-instrument-serif), "Georgia", serif;
+  --font-sans: var(--font-dm-sans), "system-ui", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Menlo", monospace;
+
+  /* shadcn theme bridge */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ─── Garden Light Theme (default / :root) ─── */
+:root {
+  /* Backgrounds — warm botanical parchment */
+  --garden-bg: #FAFAF7;
+  --garden-bg-deep: #F0EFE9;
+  --garden-surface: #FFFFFF;
+  --garden-surface-hover: #F5F4F0;
+  --garden-surface-raised: #FFFFFF;
+
+  /* Borders — warm gray */
+  --garden-border: #D8D5CC;
+  --garden-border-subtle: #E8E5DC;
+
+  /* Gold — deeper for contrast on light */
+  --garden-gold: #B8922E;
+  --garden-gold-dim: #9A7A24;
+  --garden-gold-soft: rgba(184, 146, 46, 0.1);
+  --garden-gold-glow: rgba(184, 146, 46, 0.2);
+
+  /* Green — deeper for WCAG AA on light */
+  --garden-green: #3A8F6A;
+  --garden-green-dim: #2D7A58;
+  --garden-green-soft: rgba(58, 143, 106, 0.1);
+
+  /* Semantic accents — shifted for light backgrounds */
+  --garden-cyan: #2E8BC0;
+  --garden-rose: #C04468;
+  --garden-violet: #7A5AAF;
+
+  /* Text — deep green-blacks for readability */
+  --garden-text: #1A2420;
+  --garden-text-muted: #5A6B5E;
+  --garden-text-dim: #6B7C6F;
+  --garden-text-faint: #8A9A8E;
+
+  /* shadcn bridge — light */
+  --background: #FAFAF7;
+  --foreground: #1A2420;
+  --card: #FFFFFF;
+  --card-foreground: #1A2420;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A2420;
+  --primary: #B8922E;
+  --primary-foreground: #FAFAF7;
+  --secondary: #F0EFE9;
+  --secondary-foreground: #1A2420;
+  --muted: #F5F4F0;
+  --muted-foreground: #5A6B5E;
+  --accent: rgba(184, 146, 46, 0.1);
+  --accent-foreground: #B8922E;
+  --destructive: #C04468;
+  --border: #E8E5DC;
+  --input: #D8D5CC;
+  --ring: #9A7A24;
+  --radius: 0.5rem;
+  --chart-1: #B8922E;
+  --chart-2: #3A8F6A;
+  --chart-3: #2E8BC0;
+  --chart-4: #7A5AAF;
+  --chart-5: #C04468;
+  --sidebar: #F0EFE9;
+  --sidebar-foreground: #1A2420;
+  --sidebar-primary: #B8922E;
+  --sidebar-primary-foreground: #FAFAF7;
+  --sidebar-accent: #E8E5DC;
+  --sidebar-accent-foreground: #1A2420;
+  --sidebar-border: #D8D5CC;
+  --sidebar-ring: #9A7A24;
+}
+
+/* ─── Garden Dark Theme — activated via class="dark" on <html> ─── */
+.dark {
+  /* Backgrounds */
+  --garden-bg: #0B1410;
+  --garden-bg-deep: #070E0B;
+  --garden-surface: #0F1F18;
+  --garden-surface-hover: #142A20;
+  --garden-surface-raised: #1A3528;
+
+  /* Borders */
+  --garden-border: #243A2C;
+  --garden-border-subtle: #1A2E22;
+
+  /* Gold */
+  --garden-gold: #D4A843;
+  --garden-gold-dim: #A68432;
+  --garden-gold-soft: rgba(212, 168, 67, 0.1);
+  --garden-gold-glow: rgba(212, 168, 67, 0.25);
+
+  /* Green */
+  --garden-green: #4A9D6E;
+  --garden-green-dim: #3A7D58;
+  --garden-green-soft: rgba(74, 157, 110, 0.1);
+
+  /* Semantic accents */
+  --garden-cyan: #5BB8C4;
+  --garden-rose: #C45B7A;
+  --garden-violet: #9B72CF;
+
+  /* Text */
+  --garden-text: #E8E4DC;
+  --garden-text-muted: #8B9A8F;
+  --garden-text-dim: #6B7C6F;
+  --garden-text-faint: #5A6B5E;
+}
+
+/* shadcn bridge for dark */
+.dark {
+  --background: #0B1410;
+  --foreground: #E8E4DC;
+  --card: #0F1F18;
+  --card-foreground: #E8E4DC;
+  --popover: #0F1F18;
+  --popover-foreground: #E8E4DC;
+  --primary: #D4A843;
+  --primary-foreground: #0B1410;
+  --secondary: #1A3528;
+  --secondary-foreground: #E8E4DC;
+  --muted: #0F1F18;
+  --muted-foreground: #8B9A8F;
+  --accent: rgba(212, 168, 67, 0.1);
+  --accent-foreground: #D4A843;
+  --destructive: #C45B7A;
+  --border: #1A2E22;
+  --input: #243A2C;
+  --ring: #A68432;
+  --radius: 0.5rem;
+  --chart-1: #D4A843;
+  --chart-2: #4A9D6E;
+  --chart-3: #5BB8C4;
+  --chart-4: #9B72CF;
+  --chart-5: #C45B7A;
+  --sidebar: #070E0B;
+  --sidebar-foreground: #E8E4DC;
+  --sidebar-primary: #D4A843;
+  --sidebar-primary-foreground: #0B1410;
+  --sidebar-accent: #1A3528;
+  --sidebar-accent-foreground: #E8E4DC;
+  --sidebar-border: #1A2E22;
+  --sidebar-ring: #A68432;
+}
+
+body {
+  background: var(--color-garden-bg);
+  color: var(--color-garden-text);
+  font-family: var(--font-sans);
+}
+
+/* Noise overlay opacity — lighter touch in light mode */
+#noise-overlay {
+  opacity: 0.015;
+}
+.dark #noise-overlay {
+  opacity: 0.03;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-garden-bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-garden-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-garden-border-subtle);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ─── Elevation System (Duolingo-inspired depth) ─── */
+.card-elevated {
+  box-shadow:
+    0 2px 0 0 var(--color-garden-border),
+    0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-elevated:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 0 0 var(--color-garden-border),
+    0 8px 30px rgba(0, 0, 0, 0.25);
+}
+.card-elevated:active {
+  transform: translateY(0);
+  box-shadow:
+    0 1px 0 0 var(--color-garden-border),
+    0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Colored elevation variants */
+.card-elevated-gold {
+  box-shadow:
+    0 2px 0 0 var(--color-garden-gold-dim),
+    0 4px 16px rgba(212, 168, 67, 0.15);
+}
+.card-elevated-gold:hover {
+  box-shadow:
+    0 4px 0 0 var(--color-garden-gold-dim),
+    0 8px 30px rgba(212, 168, 67, 0.2);
+}
+.card-elevated-green {
+  box-shadow:
+    0 2px 0 0 var(--color-garden-green-dim),
+    0 4px 16px rgba(74, 157, 110, 0.15);
+}
+.card-elevated-cyan {
+  box-shadow:
+    0 2px 0 0 #4A9EB0,
+    0 4px 16px rgba(91, 184, 196, 0.15);
+}
+.card-elevated-violet {
+  box-shadow:
+    0 2px 0 0 #7A5AAF,
+    0 4px 16px rgba(155, 114, 207, 0.15);
+}
+.card-elevated-rose {
+  box-shadow:
+    0 2px 0 0 #A04862,
+    0 4px 16px rgba(196, 91, 122, 0.15);
+}
+
+/* ─── Chunky Buttons (Duolingo signature) ─── */
+.btn-chunky {
+  position: relative;
+  border-bottom: 4px solid rgba(0, 0, 0, 0.25);
+  transition: all 0.1s ease;
+}
+.btn-chunky:hover {
+  filter: brightness(1.05);
+}
+.btn-chunky:active {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
+
+.btn-chunky-gold {
+  background: var(--color-garden-gold);
+  color: var(--color-garden-bg);
+  border-bottom-color: var(--color-garden-gold-dim);
+}
+.btn-chunky-green {
+  background: var(--color-garden-green);
+  color: white;
+  border-bottom-color: var(--color-garden-green-dim);
+}
+.btn-chunky-violet {
+  background: var(--color-garden-violet);
+  color: white;
+  border-bottom-color: #7A5AAF;
+}
+
+/* ─── Typography Scale ─── */
+.text-hero {
+  font-family: var(--font-mono);
+  font-size: 3.5rem;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.text-display {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text-caption {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-garden-text-faint);
+}
+.text-headline {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.text-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.text-stat {
+  font-family: var(--font-mono);
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Prose-garden — rich typography for markdown content */
+.prose-garden {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--color-garden-text-muted);
+}
+
+.prose-garden > *:first-child { margin-top: 0; }
+.prose-garden > *:last-child { margin-bottom: 0; }
+
+.prose-garden p { margin: 0.5rem 0; }
+
+.prose-garden strong { color: var(--color-garden-text); font-weight: 600; }
+
+.prose-garden a {
+  color: var(--color-garden-gold);
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 168, 67, 0.3);
+  text-underline-offset: 2px;
+  transition: text-decoration-color 0.2s;
+}
+
+.prose-garden a:hover { text-decoration-color: var(--color-garden-gold); }
+
+.prose-garden blockquote {
+  border-left: 3px solid var(--color-garden-gold);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--color-garden-text-muted);
+  font-style: italic;
+  background: linear-gradient(90deg, rgba(212, 168, 67, 0.04), transparent);
+  padding: 0.5rem 0 0.5rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.prose-garden ul, .prose-garden ol { padding-left: 1.25rem; margin: 0.5rem 0; }
+.prose-garden li { margin: 0.25rem 0; }
+.prose-garden li::marker { color: var(--color-garden-gold); }
+
+.prose-garden hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-garden-border), transparent);
+  margin: 1.5rem 0;
+}
+
+.prose-garden code:not(pre code) {
+  background: var(--color-garden-bg-deep);
+  border: 1px solid var(--color-garden-border-subtle);
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--color-garden-gold);
+}
+
+.prose-garden pre {
+  margin: 1rem 0;
+  border-radius: 0.75rem;
+}
+
+.prose-garden pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.8125rem;
+  color: var(--color-garden-text);
+}
+
+/* ─── Glass Card variants ─── */
+.glass-card {
+  background: color-mix(in srgb, var(--garden-surface) 75%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-garden-border-subtle);
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+.dark .glass-card {
+  box-shadow: none;
+}
+.glass-card-raised {
+  background: color-mix(in srgb, var(--garden-surface-raised) 60%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-garden-border);
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+.dark .glass-card-raised {
+  box-shadow: none;
+}
+
+/* ─── Domain accent borders ─── */
+.border-accent-cs { border-left: 3px solid var(--color-garden-gold); }
+.border-accent-infrastructure { border-left: 3px solid var(--color-garden-cyan); }
+.border-accent-security { border-left: 3px solid var(--color-garden-rose); }
+.border-accent-ai-ml { border-left: 3px solid var(--color-garden-violet); }
+
+/* ─── Lesson node states ─── */
+.lesson-node {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.lesson-node-completed {
+  background: var(--color-garden-green);
+  color: white;
+  box-shadow: 0 0 0 3px rgba(74, 157, 110, 0.2);
+}
+.lesson-node-active {
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--color-garden-gold);
+  box-shadow: 0 0 0 4px rgba(212, 168, 67, 0.15), 0 0 20px rgba(212, 168, 67, 0.1);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+.lesson-node-available {
+  border: 2px solid var(--color-garden-text-faint);
+  background: var(--color-garden-surface);
+}
+.lesson-node-locked {
+  border: 2px solid var(--color-garden-border-subtle);
+  background: var(--color-garden-bg-deep);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Premium animation utilities */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.animate-shimmer {
+  animation: shimmer 3s linear infinite;
+  background-size: 200% 100%;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Gradient text shimmer — text with sweeping highlight */
+@keyframes text-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-garden-gold) 0%,
+    var(--color-garden-gold-dim) 25%,
+    #FFD700 50%,
+    var(--color-garden-gold-dim) 75%,
+    var(--color-garden-gold) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-shimmer 3s linear infinite;
+}
+
+/* Scale-in with bounce for achievements/rewards */
+@keyframes scale-bounce {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.15); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-scale-bounce {
+  animation: scale-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Slide-up entrance for cards */
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up-fade 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Gradient border animation — rotating border gradient */
+@keyframes border-rotate {
+  0% { --border-angle: 0deg; }
+  100% { --border-angle: 360deg; }
+}
+
+.animated-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--border-angle, 0deg),
+    transparent 30%,
+    var(--color-garden-gold) 50%,
+    transparent 70%
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: border-rotate 4s linear infinite;
+}
+
+/* Typewriter cursor blink */
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: "▎";
+  animation: cursor-blink 1s step-end infinite;
+  color: var(--color-garden-gold);
+}
+
+/* Elastic hover for interactive cards */
+.hover-elastic {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hover-elastic:hover {
+  transform: translateY(-3px);
+}
+
+.hover-elastic:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.1s;
+}
+
+/* Stagger fade for lists — use with nth-child */
+.stagger-fade > * {
+  opacity: 0;
+  animation: slide-up-fade 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.stagger-fade > *:nth-child(1) { animation-delay: 0s; }
+.stagger-fade > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger-fade > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger-fade > *:nth-child(4) { animation-delay: 0.18s; }
+.stagger-fade > *:nth-child(5) { animation-delay: 0.24s; }
+.stagger-fade > *:nth-child(6) { animation-delay: 0.30s; }
+.stagger-fade > *:nth-child(7) { animation-delay: 0.36s; }
+.stagger-fade > *:nth-child(8) { animation-delay: 0.42s; }
+
+/* Better focus ring */
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-garden-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-garden-bg;
+}
+
+/* Smooth page transitions */
+main > div {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Confetti particle animation ─── */
+@keyframes confetti-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ─── Galactic Theme (Grokpedia) ─── */
+.galactic {
+  --space-bg: #080c1a;
+  --space-bg-deep: #050816;
+  --space-surface: rgba(15, 20, 50, 0.85);
+  --space-surface-hover: rgba(20, 28, 65, 0.9);
+  --space-border: rgba(100, 140, 255, 0.12);
+  --space-border-accent: rgba(0, 212, 255, 0.25);
+  --space-text: #c8d6f0;
+  --space-text-muted: #7b8fb8;
+  --space-text-faint: #4a5a7a;
+  --space-accent: #00d4ff;
+  --space-accent-2: #a855f7;
+  --space-accent-3: #f59e0b;
+  --space-glow: rgba(0, 212, 255, 0.15);
+}
+
+/* Galactic card — deep space panel with cyan border glow */
+.galactic-card {
+  background: var(--space-surface);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--space-border);
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.galactic-card:hover {
+  border-color: var(--space-border-accent);
+  box-shadow: 0 0 20px var(--space-glow), 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Galactic starfield — layered radial-gradient star dots */
+.galactic-starfield {
+  background-color: var(--space-bg);
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 22% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 38% 28%, rgba(200,214,240,0.6) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 52% 75%, rgba(255,255,255,0.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 65% 12%, rgba(200,214,240,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 74% 48%, rgba(255,255,255,0.65) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 84% 82%, rgba(200,214,240,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 91% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 88%, rgba(200,214,240,0.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 17% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 29% 95%, rgba(200,214,240,0.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 52%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 58% 20%, rgba(200,214,240,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 68%, rgba(255,255,255,0.45) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 88% 5%, rgba(200,214,240,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 96% 55%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 33% 72%, rgba(168,85,247,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 25%, rgba(0,212,255,0.25) 0%, transparent 100%);
+  animation: star-twinkle 8s ease-in-out infinite alternate;
+}
+
+/* Nebula decoration — soft purple/cyan gradient blur */
+.galactic-nebula {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(168, 85, 247, 0.08) 0%,
+    rgba(0, 212, 255, 0.04) 40%,
+    transparent 70%
+  );
+  animation: nebula-drift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes star-twinkle {
+  0% { opacity: 0.7; }
+  30% { opacity: 0.9; }
+  60% { opacity: 0.75; }
+  100% { opacity: 1; }
+}
+
+@keyframes nebula-drift {
+  0% { background-position: 0% 50%; transform: scale(1); }
+  50% { background-position: 50% 100%; transform: scale(1.05); }
+  100% { background-position: 100% 50%; transform: scale(1); }
+}
+
+/* ─── Firefly ambient particles ─── */
+@keyframes firefly {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  25% { transform: translate(30px, -20px); opacity: 0.7; }
+  50% { transform: translate(-10px, -40px); opacity: 0.4; }
+  75% { transform: translate(20px, 10px); opacity: 0.6; }
+}
+
+@keyframes firefly-b {
+  0%, 100% { transform: translate(0, 0); opacity: 0.15; }
+  20% { transform: translate(-25px, -15px); opacity: 0.65; }
+  55% { transform: translate(15px, -35px); opacity: 0.35; }
+  80% { transform: translate(-8px, 12px); opacity: 0.55; }
+}
+
+@keyframes firefly-c {
+  0%, 100% { transform: translate(0, 0); opacity: 0.25; }
+  30% { transform: translate(20px, 18px); opacity: 0.6; }
+  60% { transform: translate(-30px, -25px); opacity: 0.3; }
+  85% { transform: translate(10px, -10px); opacity: 0.5; }
+}
+
+/* ─── Water droplet fall (XP watering) ─── */
+@keyframes droplet-fall {
+  0% { transform: translateY(-8px) scaleX(0.7); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 0.8; }
+  100% { transform: translateY(60px) scaleX(1); opacity: 0; }
+}
+
+/* ─── Decorative section separator ─── */
+.section-separator {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-garden-border) 20%,
+    var(--color-garden-gold) 50%,
+    var(--color-garden-border) 80%,
+    transparent
+  );
+  opacity: 0.35;
+}

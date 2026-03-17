@@ -1,0 +1,35 @@
+{
+  "id": "cs-git-basics",
+  "name": "Git Version Control",
+  "domain": "cs",
+  "difficulty": 1,
+  "estimated_minutes": 25,
+  "description": "Learn the essential git workflow: initialize a repository, track changes with commits, branch for new features, and merge your work back.",
+  "environment": {
+    "base_image": "ubuntu:22.04",
+    "resources": {
+      "cpu": "0.5",
+      "memory": "256m",
+      "disk": "1g",
+      "network": "none",
+      "timeout_minutes": 60
+    },
+    "packages": ["git", "vim", "nano"],
+    "allowed_ports": []
+  },
+  "seed_files": {
+    "/home/learner/README.md": "./seed/README.md",
+    "/home/learner/project/main.py": "./seed/project/main.py",
+    "/home/learner/project/utils.py": "./seed/project/utils.py",
+    "/home/learner/project/notes.txt": "./seed/project/notes.txt"
+  },
+  "objectives": [
+    { "id": "obj-1", "description": "Initialize a git repository in the project directory", "xp": 20, "hint": "Navigate into the project/ directory and run: git init" },
+    { "id": "obj-2", "description": "Make your first commit with all project files", "xp": 25, "hint": "You need git add first, then git commit -m 'your message'" },
+    { "id": "obj-3", "description": "Create a new branch called feature", "xp": 25, "hint": "Try: git checkout -b feature" },
+    { "id": "obj-4", "description": "Make a change and commit it on the feature branch", "xp": 25, "hint": "Edit any file, then git add and git commit again" },
+    { "id": "obj-5", "description": "Merge the feature branch back into main", "xp": 25, "hint": "Switch to main with git checkout main, then git merge feature" }
+  ],
+  "total_xp": 120,
+  "prerequisite_skills": ["linux-basics", "filesystem-navigation"]
+}

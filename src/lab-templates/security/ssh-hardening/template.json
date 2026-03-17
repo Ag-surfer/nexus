@@ -1,0 +1,33 @@
+{
+  "id": "sec-ssh-hardening",
+  "name": "SSH Security Hardening",
+  "domain": "security",
+  "difficulty": 2,
+  "estimated_minutes": 30,
+  "description": "Harden an SSH server configuration against common attacks: disable root login, enforce key-based auth, change the default port, and limit authentication attempts.",
+  "environment": {
+    "base_image": "ubuntu:22.04",
+    "resources": {
+      "cpu": "0.5",
+      "memory": "256m",
+      "disk": "1g",
+      "network": "none",
+      "timeout_minutes": 90
+    },
+    "packages": ["openssh-server", "vim", "nano"],
+    "allowed_ports": []
+  },
+  "seed_files": {
+    "/home/learner/README.md": "./seed/README.md",
+    "/home/learner/sshd_config.insecure": "./seed/sshd_config.insecure"
+  },
+  "objectives": [
+    { "id": "obj-1", "description": "Disable root login in sshd_config", "xp": 25, "hint": "Find PermitRootLogin in /etc/ssh/sshd_config and set it to no" },
+    { "id": "obj-2", "description": "Disable password authentication", "xp": 30, "hint": "Set PasswordAuthentication no in /etc/ssh/sshd_config — this forces key-based auth" },
+    { "id": "obj-3", "description": "Change the SSH port away from the default 22", "xp": 30, "hint": "Set Port to any number between 1024 and 65535 in /etc/ssh/sshd_config" },
+    { "id": "obj-4", "description": "Set MaxAuthTries to 3 or fewer", "xp": 25, "hint": "Add or edit the MaxAuthTries directive — this limits brute-force attempts" },
+    { "id": "obj-5", "description": "Generate an SSH key pair for the learner user", "xp": 30, "hint": "Run: ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 — accept the defaults" }
+  ],
+  "total_xp": 140,
+  "prerequisite_skills": ["linux-basics", "sec-file-permissions"]
+}

@@ -1,0 +1,9 @@
+// TODO: Add the #include directive for standard input/output
+// Hint: #include <stdio.h>
+
+// TODO: Write the main function
+// Every C program starts with: int main() { ... }
+
+// TODO: Inside main, use printf() to print "Hello, World!\n"
+
+// TODO: Return 0 to indicate success

@@ -1,0 +1,25 @@
+node_modules/
+.next/
+data/
+build-logs/
+.env
+.env.local
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+
+# Claude Code
+.claude/
+
+# Playwright
+.playwright-mcp/
+test-results/
+playwright-report/
+
+# Root-level dev screenshots (docs/screenshots/ is tracked)
+/grokpedia-*.png
+/nexus-*.png
+/command-palette.png
+/dashboard-full.png
+/garden-tooltip.png
+/progress-page.png

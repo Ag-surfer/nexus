@@ -1,0 +1,32 @@
+{
+  "id": "sec-file-permissions",
+  "name": "Linux File Permissions",
+  "domain": "security",
+  "difficulty": 1,
+  "estimated_minutes": 25,
+  "description": "Master Linux file permissions — the first line of defense in any system. Understand users, groups, and the rwx model.",
+  "environment": {
+    "base_image": "ubuntu:22.04",
+    "resources": {
+      "cpu": "0.5",
+      "memory": "256m",
+      "disk": "1g",
+      "network": "none",
+      "timeout_minutes": 60
+    },
+    "packages": ["vim", "nano"],
+    "allowed_ports": []
+  },
+  "seed_files": {
+    "/home/learner/README.md": "./seed/README.md",
+    "/home/learner/secret.txt": "./seed/secret.txt"
+  },
+  "objectives": [
+    { "id": "obj-1", "description": "Make secret.txt readable only by the owner", "xp": 25, "hint": "Use chmod to set permissions to 600 (rw------)" },
+    { "id": "obj-2", "description": "Create a shared directory with group write access", "xp": 30, "hint": "mkdir /home/learner/shared && chmod 770 /home/learner/shared" },
+    { "id": "obj-3", "description": "Create a script and make it executable", "xp": 25, "hint": "Create a .sh file and use chmod +x to make it runnable" },
+    { "id": "obj-4", "description": "Fix the overly permissive /tmp/unsafe file", "xp": 30, "hint": "The file is world-writable (777). Restrict it to owner-only (644)" }
+  ],
+  "total_xp": 110,
+  "prerequisite_skills": ["linux-basics"]
+}

@@ -1,0 +1,18 @@
+# explore.py — Your first data analysis script
+import csv
+
+# TODO: Open data.csv and read its contents
+# Hint: with open('data.csv', 'r') as f:
+#           reader = csv.DictReader(f)
+#           for row in reader:
+#               print(row)
+
+# TODO: Count the number of rows
+
+# TODO: Calculate the average score
+# Hint: scores = [int(row['score']) for row in data]
+#        average = sum(scores) / len(scores)
+
+# TODO: Write results to output.txt
+# Hint: with open('output.txt', 'w') as f:
+#           f.write(f"Rows: {count}\nAverage: {avg}\n")

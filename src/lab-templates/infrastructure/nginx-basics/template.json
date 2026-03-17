@@ -1,0 +1,32 @@
+{
+  "id": "infra-nginx-basics",
+  "name": "Nginx from Scratch",
+  "domain": "infrastructure",
+  "difficulty": 2,
+  "estimated_minutes": 35,
+  "description": "Install, configure, and serve content with Nginx — the world's most popular web server.",
+  "environment": {
+    "base_image": "ubuntu:22.04",
+    "resources": {
+      "cpu": "1.0",
+      "memory": "512m",
+      "disk": "2g",
+      "network": "bridge",
+      "timeout_minutes": 120
+    },
+    "packages": ["nginx", "curl", "vim", "nano", "net-tools", "procps"],
+    "allowed_ports": [80, 8080]
+  },
+  "seed_files": {
+    "/home/learner/README.md": "./seed/README.md",
+    "/home/learner/index.html.starter": "./seed/index.html.starter"
+  },
+  "objectives": [
+    { "id": "obj-1", "description": "Install and start Nginx", "xp": 30, "hint": "Try: sudo apt install nginx && sudo systemctl start nginx" },
+    { "id": "obj-2", "description": "Serve a custom HTML page on port 80", "xp": 40, "hint": "Place your HTML file in /var/www/html/" },
+    { "id": "obj-3", "description": "Configure a virtual host on port 8080", "xp": 50, "hint": "Create a config in /etc/nginx/sites-available/ and link it" },
+    { "id": "obj-4", "description": "Verify both endpoints respond with curl", "xp": 30, "hint": "curl http://localhost:80 and curl http://localhost:8080" }
+  ],
+  "total_xp": 150,
+  "prerequisite_skills": ["linux-basics"]
+}
